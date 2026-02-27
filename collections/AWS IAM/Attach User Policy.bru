@@ -1,0 +1,35 @@
+meta {
+  name: Attach User Policy
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://iam.amazonaws.com/?Version=2010-05-08
+  body: text
+  auth: inherit
+}
+
+params:query {
+  Version: 2010-05-08
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: iam:AttachUserPolicy
+}
+
+body:text {
+  {
+      "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "UserName": "myuser"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you assign a policy to an IAM user.
+}

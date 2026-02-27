@@ -1,0 +1,42 @@
+meta {
+  name: Create mock purchase
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/post
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "userId": "{{$guid}}",
+      "payment": {
+          "cardNumber": "{{$randomCreditCardMask}}",
+          "currency": "{{$randomCurrencyCode}}",
+          "amount": {{$randomInt}},
+          "confirmed": "{{$randomBoolean}}",
+          "confirmedAt": "{{$isoTimestamp}}"
+      },
+      "basket": [
+          {
+              "id": "{{$guid}}",
+              "quantity": {{$randomInt}}
+          },
+          {
+              "id": "{{$guid}}",
+              "quantity": {{$randomInt}}
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request shows an example of generating mock purchase details in the request body. It demonstrates a few finance-related dynamic variables, in addition to the ones for random ID, Integer, Boolean, and Timestamp.
+}

@@ -1,0 +1,108 @@
+meta {
+  name: Functional2
+  type: http
+  seq: 5
+}
+
+delete {
+  url: https://postman-echo.com/delete
+  body: text
+  auth: inherit
+}
+
+body:text {
+  This is expected to be sent back as part of response body.
+}
+
+script:post-response {
+  test("response is ok", function () {
+      expect(res.getStatus()).to.equal(200);
+  });
+  
+  let jsonResponse = res.getBody();
+  
+  test("Response should be a parsable JSON", function() {
+      expect(jsonResponse).to.be.ok;
+  });
+  
+  test("Response body should be an object", function() {
+      expect(jsonResponse).to.be.an('object');
+  });
+  
+  test("Response body should be in the correct format", function() {
+      expect(jsonResponse.args).to.be.a('object');
+      expect(jsonResponse.data).to.be.a('string');
+      expect(jsonResponse.files).to.be.a('object');
+      expect(jsonResponse.form).to.be.a('object');
+      expect(jsonResponse.headers).to.be.a('object');
+  });
+  
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This test is written to demonstrate how to bundle several assertions within a single test and several tests within a try-catch code block.
+}
+
+example {
+  name: Functional2
+  
+  request: {
+    url: https://postman-echo.com/delete
+    method: DELETE
+    mode: text
+    body:text: {
+      This is expected to be sent back as part of response body.
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Encoding: gzip
+      Content-Type: application/json; charset=utf-8
+      Date: Thu, 15 Nov 2018 22:22:22 GMT
+      ETag: W/"236-unqr/LuiPP07B85WHuciASf+YdA"
+      Server: nginx
+      set-cookie: sails.sid=s%3Aa9JaDxhKoLl3zyptDL3Vbo-kXgiIoqOY.o566AhO0IGGXbdop127kZi0Xq9bHd0q3RjrHgs2G9c4; Path=/; HttpOnly
+      Vary: Accept-Encoding
+      Content-Length: 415
+      Connection: keep-alive
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "args": {},
+            "data": "This is expected to be sent back as part of response body.",
+            "files": {},
+            "form": {},
+            "headers": {
+                "x-forwarded-proto": "https",
+                "host": "postman-echo.com",
+                "content-length": "58",
+                "accept": "*/*",
+                "accept-encoding": "gzip, deflate",
+                "cache-control": "no-cache",
+                "content-type": "text/plain",
+                "cookie": "sails.sid=s%3AG3Skk-KwKzhuN9bCFLG38XDvX_n76FY7.SnEQNLnssVB0vIWq0%2Bqn%2FoZhMdvJqAp6Toc8YMDlMhw",
+                "postman-token": "a26a6cbb-abb4-4e8b-8a1e-4ba63450afcb",
+                "user-agent": "PostmanRuntime/7.3.0",
+                "x-forwarded-port": "443"
+            },
+            "json": null,
+            "url": "https://postman-echo.com/delete"
+        }
+      '''
+    }
+  }
+}

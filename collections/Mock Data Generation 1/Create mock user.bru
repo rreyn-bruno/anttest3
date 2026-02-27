@@ -1,0 +1,32 @@
+meta {
+  name: Create mock user
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/post
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "firstName": "{{$randomFirstName}}",
+      "lastName": "{{$randomLastName}}",
+      "createdAt": "{{$isoTimestamp}}",
+      "address": {
+          "line1": "{{$randomStreetAddress}}",
+          "line2": "{{$randomCity}}",
+          "country": "{{$randomCountryCode}}"
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request shows an example of generating mock user data in the request body. You can use this to populate some users for testing your API or application, or to ensure that your API accepts a range of inputs within certain parameters.
+}

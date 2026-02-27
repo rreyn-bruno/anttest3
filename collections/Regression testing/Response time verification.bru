@@ -1,0 +1,36 @@
+meta {
+  name: Response time verification
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/get
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "foo": "bar"
+  }
+  
+}
+
+script:post-response {
+  test("Verify response time is less than 5 seconds", function () {
+      const fiveSecondsMs = 5_000; // 5 seconds in milliseconds
+      expect(res.getResponseTime()).to.be.below(fiveSecondsMs);
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request has a test asserting that a response is received within a specific time limit (in this case 5 seconds). This is useful for ensuring consistent API performance.
+  
+  You can access details of the response, such as response time, on the `pm.response` object. See the [response object documentation](https://learning.postman.com/docs/writing-scripts/script-references/postman-sandbox-api-reference/#scripting-with-response-data) for other properties available.
+}

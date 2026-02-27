@@ -1,0 +1,50 @@
+meta {
+  name: Get Repo README
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/repos/{{testOwner}}/{{testRepo}}/readme
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response has file metadata", function() {
+    expect(res.body).to.have.property("name");
+    expect(res.body).to.have.property("path");
+    expect(res.body).to.have.property("sha");
+    expect(res.body).to.have.property("size");
+    expect(res.body).to.have.property("type");
+  });
+
+  test("File type is 'file'", function() {
+    expect(res.body.type).to.equal("file");
+  });
+
+  test("File name is README", function() {
+    expect(res.body.name.toLowerCase()).to.include("readme");
+  });
+
+  test("Content is base64 encoded", function() {
+    expect(res.body).to.have.property("encoding");
+    expect(res.body.encoding).to.equal("base64");
+    expect(res.body).to.have.property("content");
+    expect(res.body.content).to.be.a("string");
+  });
+
+  test("Download URL is present", function() {
+    expect(res.body).to.have.property("download_url");
+    expect(res.body.download_url).to.include("raw.githubusercontent.com");
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+

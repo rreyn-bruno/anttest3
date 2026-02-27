@@ -1,0 +1,32 @@
+meta {
+  name: Get RDS Cluster Health
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://rds.{{region}}.amazonaws.com
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: AmazonRDS.DescribeDBClusters
+}
+
+body:text {
+  {"DBClusterIdentifier":"my-cluster"}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you get the health of your Amazon RDS cluster.
+  
+  Add the unique identifier of your database cluster in the request body.
+  
+  Once you update the request, send it and check the response to view health information.
+}

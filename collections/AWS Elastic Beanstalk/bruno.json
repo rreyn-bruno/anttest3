@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "AWS Elastic Beanstalk",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

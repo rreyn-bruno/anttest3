@@ -1,0 +1,16 @@
+name: Beta copy 2
+variables:
+  - name: awsRegion
+    value: us-east-1
+  - secret: true
+    name: awsAccessKey
+  - secret: true
+    name: awsSecretKey
+  - name: newrelicServiceName
+    value: some-service
+  - name: dataDogServiceName
+    value: some-service
+  - secret: true
+    name: newRelicAPIKey
+  - secret: true
+    name: dataDogAPIKey

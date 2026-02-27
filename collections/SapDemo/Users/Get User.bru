@@ -1,0 +1,48 @@
+meta {
+  name: Get User
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/users/{{testUser}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response has login field", function() {
+    expect(res.body).to.have.property("login");
+  });
+
+  test("Login matches requested user", function() {
+    expect(res.body.login).to.equal(bru.getEnvVar("testUser"));
+  });
+
+  test("Response has expected user properties", function() {
+    expect(res.body).to.have.property("id");
+    expect(res.body).to.have.property("avatar_url");
+    expect(res.body).to.have.property("html_url");
+    expect(res.body).to.have.property("type");
+    expect(res.body).to.have.property("public_repos");
+    expect(res.body).to.have.property("created_at");
+  });
+
+  test("User type is valid", function() {
+    expect(res.body.type).to.be.oneOf(["User", "Organization"]);
+  });
+
+  test("Public repos count is a number", function() {
+    expect(res.body.public_repos).to.be.a("number");
+    expect(res.body.public_repos).to.be.at.least(0);
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+

@@ -1,0 +1,53 @@
+meta {
+  name: Create DB Instance
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://rds.amazonaws.com/?Version=2014-10-31
+  body: text
+  auth: inherit
+}
+
+params:query {
+  Version: 2014-10-31
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: AmazonRDSv2014-10-31.CreateDBInstance
+}
+
+body:text {
+  {
+      "DBInstanceIdentifier": "test-instance",
+      "DBInstanceClass": "db.t2.micro",
+      "Engine": "mysql",
+      "EngineVersion": "5.7",
+      "DBName": "test-db",
+      "MasterUsername": "admin",
+      "MasterUserPassword": "mypassword",
+      "AllocatedStorage": 10,
+      "MultiAZ": false,
+      "PubliclyAccessible": true,
+      "DBSecurityGroups": [],
+      "VpcSecurityGroupIds": [
+          "sg-12345678"
+      ],
+      "Tags": [
+          {
+              "Key": "Name",
+              "Value": "Test DB Instance"
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you create a database instance.
+}

@@ -1,0 +1,56 @@
+meta {
+  name: Custom response validation
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/post
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "published": 2011
+  }
+}
+
+script:post-response {
+  const getData = () => res.getBody().data;
+  
+  test("Returns a book object", () => {
+      const data = getData();
+  
+      // Check the expected properties exist
+      expect(data).to.have.property("title");
+      expect(data).to.have.property("author");
+      expect(data).to.have.property("published");
+  
+      // Check the values have the expected types
+      expect(data.title).to.be.a('string');
+      expect(data.author).to.be.a('string');
+      expect(data.published).to.be.a('number');
+  });
+  
+  test("Return correct details for 'Sapiens' book", () => {
+      const data = getData();
+  
+      // Check expected values are present
+      expect(data.title).to.equal("Sapiens");
+      expect(data.author).to.equal("Yuval Noah Harari");
+      expect(data.published).to.equal(2011);
+  });
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request uses tests to verify both the structure (existence and type of individual properties) and exact values of the response data.
+  
+  Use `pm.expect(subject)` to wrap test subjects, and [Chai](https://www.chaijs.com/api/bdd/) for assertions.
+}

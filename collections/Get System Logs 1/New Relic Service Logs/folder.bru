@@ -1,0 +1,17 @@
+meta {
+  name: New Relic Service Logs
+  seq: 2
+}
+
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: X-Api-Key
+  value: {{newRelicAPIKey}}
+  placement: header
+}
+docs {
+  This folder contains a request for getting service logs from New Relic.
+}

@@ -1,0 +1,53 @@
+meta {
+  name: Check System Health
+}
+
+auth {
+  mode: awsv4
+}
+
+auth:awsv4 {
+  accessKeyId: {{accessKey}}
+  secretAccessKey: {{secretKey}}
+  sessionToken: 
+  service: 
+  region: {{region}}
+  profileName: 
+}
+
+vars:pre-request {
+  region: us-west-2
+  accessKey: 
+  secretKey: 
+  awsAccountId: 
+}
+
+docs {
+  # About this collection
+  
+  This collection helps you check your system's health and optimize system performance. It contains requests for checking the system health of your:
+  
+  AWS Elastic Beanstalk environment
+  
+  Amazon Relational Database (AWS RDS) cluster
+  
+  Amazon ElastiCache cluster
+  
+  Amazon DocumentDB cluster
+  
+  ## Using this collection
+  
+  **Step 1:** Update the authorization details in the "Authorization" tab.
+  
+  **Step 2:** Update the `region` variable with a [supported region](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html) in the "Variables" tab.
+  
+  **Step 3:** Select the service you want to check system health for.
+  
+  **Step 4:** Follow the steps in the documentation to get a system health report.
+  
+  ## Resources
+  
+  [Using variables](https://learning.postman.com/docs/sending-requests/variables/)
+  
+  [Authorizing requests](https://learning.postman.com/docs/sending-requests/authorization/)
+}

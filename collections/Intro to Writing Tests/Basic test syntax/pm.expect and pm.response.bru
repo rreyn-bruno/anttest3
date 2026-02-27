@@ -1,0 +1,123 @@
+meta {
+  name: pm.expect and pm.response
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://postman-echo.com/get?foo1=bar1&foo2=bar2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  foo1: bar1
+  foo2: bar2
+}
+
+script:post-response {
+  // // Note the difference in the test failure message under the **Test Results** tab when using pm.response vs. pm.expect
+  // test("Status code is 200 - pm.response", function () {
+      expect(res.getStatus()).to.equal(201); // written to fail
+  });
+  
+  // test("Status code is 200 - pm.expect", function () {
+      expect(res.getStatus()).to.equal(201); //written to fail
+  });
+  
+  // // Using a 2nd optional parameter with the pm.expect function to create a custom error message 
+  test("Using a custom error message", function () {
+      expect(false, 'nooo why fail??').to.be.ok;
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request demonstrates how to make assertions with `pm.response()` or `pm.expect()` within the second parameter of the `pm.test()` function.
+  
+  Send the request to view the results of the sample tests in the "Test Results" tab in the response viewer.
+  
+  ### Working with the `pm.expect()` and `pm.response()` functions
+  
+  The `pm.expect()` generic assertion function relies on [Chai.js](https://www.chaijs.com/), a BDD / TDD assertion library for node.
+  
+  ```
+  pm.test("Environment to be production", function () {
+    pm.expect(pm.environment.get("env")).to.equal("production");
+  });
+  
+  ```
+  
+  You can also use a second optional parameter with the `pm.expect()` function to create a custom error message.
+  
+  ```
+  pm.test("Using a custom error message", function () {
+      pm.expect(false, 'nooo why fail??').to.be.ok;
+  });
+  
+  ```
+  
+  The `pm.response()` method uses `pm.expect()` under the hood.
+  
+  Using `pm.response()` as your base assertion allows you to receive more specific error messages when debugging. Here are some [`pm.response()` methods](https://www.getpostman.com/docs/v6/postman/scripts/postman_sandbox_api_reference#response-assertion-api-in-test-scripts). Review the error messages under the **Test Results** tab to see the difference.
+}
+
+example {
+  name: Status
+  
+  request: {
+    url: https://postman-echo.com/get?foo1=bar1&foo2=bar2
+    method: GET
+    mode: none
+    params:query: {
+      foo1: bar1
+      foo2: bar2
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Encoding: gzip
+      Content-Type: application/json; charset=utf-8
+      Date: Thu, 15 Nov 2018 22:21:20 GMT
+      ETag: W/"1cd-LkUKVugbVYQuMcTU7OTzmp77cMo"
+      Server: nginx
+      Vary: Accept-Encoding
+      Content-Length: 348
+      Connection: keep-alive
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "args": {
+                "foo1": "bar1",
+                "foo2": "bar2"
+            },
+            "headers": {
+                "x-forwarded-proto": "https",
+                "host": "postman-echo.com",
+                "accept": "*/*",
+                "accept-encoding": "gzip, deflate",
+                "cache-control": "no-cache",
+                "cookie": "sails.sid=s%3AK8csWt5VZ3Oalv85HiBtffDcrSOJ-RiP.V14RjjJqkOv8%2BLXuHRmZ9l50G8S6eU16yLU%2F3N%2F0dKU",
+                "postman-token": "c6b9bca5-7369-4da8-a539-6c906d1133f2",
+                "user-agent": "PostmanRuntime/7.3.0",
+                "x-forwarded-port": "443"
+            },
+            "url": "https://postman-echo.com/get?foo1=bar1&foo2=bar2"
+        }
+      '''
+    }
+  }
+}

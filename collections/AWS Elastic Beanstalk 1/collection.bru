@@ -1,0 +1,27 @@
+meta {
+  name: AWS Elastic Beanstalk
+}
+
+auth {
+  mode: none
+}
+
+vars:pre-request {
+  endpoint: elasticbeanstalk.us-west-2.amazonaws.com
+  amz-date: 20220408T011845Z
+  auth-header: AWS4-HMAC-SHA256 Credential=AKIAXXXXXX/20210408/us-west-2/elasticbeanstalk/aws4_request, SignedHeaders=host;x-amz-date, Signature=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+}
+
+docs {
+  # About this collection
+  
+  This collection helps you deploy and manage a new AWS Beanstalk application and environment. It contains requests to create, update, describe, and terminate applications and environments.
+  
+  ## Using the collection
+  
+  1\. Each request contains some sample data in the request body that you can update with the right details.
+  
+  2\. Send the request to complete the intended action.
+  
+  If you’re creating a new application, go through each request in the given order. If you need to manage one-off tasks like creating a version or updating an environment, send the respective request.
+}

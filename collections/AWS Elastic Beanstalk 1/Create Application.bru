@@ -1,0 +1,31 @@
+meta {
+  name: Create Application
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://{{endpoint}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+  x-amz-date: {{amz-date}}
+  Authorization: {{auth-header}}
+}
+
+body:form-urlencoded {
+  Action: CreateApplication
+  ApplicationName: my-app
+  Description: My sample Elastic Beanstalk application
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you create a new application.
+}

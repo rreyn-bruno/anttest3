@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Check System Health 1",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

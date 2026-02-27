@@ -1,0 +1,31 @@
+meta {
+  name: Describe Environments
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://{{endpoint}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+  x-amz-date: {{amz-date}}
+  Authorization: {{auth-header}}
+}
+
+body:form-urlencoded {
+  Action: DescribeEnvironments
+  EnvironmentNames.member.1: my-env-1
+  EnvironmentNames.member.2: my-env-2
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you retrieve descriptions for existing environments.
+}

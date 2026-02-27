@@ -1,0 +1,37 @@
+meta {
+  name: Get New Relic Service Logs
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://log-api.newrelic.com/log/v1/services/{{newrelicServiceName}}?start_timestamp=2022-04-01T00:00:00Z&end_timestamp=2022-04-02T00:00:00Z
+  body: none
+  auth: inherit
+}
+
+params:query {
+  start_timestamp: 2022-04-01T00:00:00Z
+  end_timestamp: 2022-04-02T00:00:00Z
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you get service logs from New Relic.
+  
+  To use this request for getting logs, you need to:
+  
+  1. Add your service's name to the `your-service-name` variable in the request URL.
+  2. Add your New Relic API key in the authorization tab.
+  3. Check the query parameters in the Params tab and make any changes if needed.
+      
+  
+  Once you update the request, send it and check the response to view your log data.
+}

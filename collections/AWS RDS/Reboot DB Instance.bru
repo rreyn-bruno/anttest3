@@ -1,0 +1,35 @@
+meta {
+  name: Reboot DB Instance
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://rds.amazonaws.com/?Version=2014-10-31
+  body: text
+  auth: inherit
+}
+
+params:query {
+  Version: 2014-10-31
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: AmazonRDSv2014-10-31.RebootDBInstance
+}
+
+body:text {
+  {
+      "DBInstanceIdentifier": "mydbinstance",
+      "ForceFailover": false
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you reboot a database instance.
+}

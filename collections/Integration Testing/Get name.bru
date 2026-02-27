@@ -1,0 +1,32 @@
+meta {
+  name: Get name
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/my-name?token={{token}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  token: {{token}}
+}
+
+script:post-response {
+  test("A name is returned", () => {
+      expect(res.getBody()).to.have.property('name');
+      expect(res.getBody().name).to.be.a('string');
+  })
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request uses the saved `token` collection variable to access a secret 'name' stored against that token.
+  
+  In this request, we used the `token` collection variable as a query param to fetch the name generated for that token. We have added a test to check that a name is correctly returned.
+}

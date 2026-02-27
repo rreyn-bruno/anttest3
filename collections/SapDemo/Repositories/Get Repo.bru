@@ -1,0 +1,60 @@
+meta {
+  name: Get Repo
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/repos/{{testOwner}}/{{testRepo}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Repo name matches", function() {
+    expect(res.body.name).to.equal(bru.getEnvVar("testRepo"));
+  });
+
+  test("Owner login matches", function() {
+    expect(res.body.owner.login).to.equal(bru.getEnvVar("testOwner"));
+  });
+
+  test("Response has repository metadata", function() {
+    expect(res.body).to.have.property("id");
+    expect(res.body).to.have.property("full_name");
+    expect(res.body).to.have.property("description");
+    expect(res.body).to.have.property("html_url");
+    expect(res.body).to.have.property("language");
+    expect(res.body).to.have.property("default_branch");
+  });
+
+  test("Response has repository stats", function() {
+    expect(res.body).to.have.property("stargazers_count");
+    expect(res.body).to.have.property("watchers_count");
+    expect(res.body).to.have.property("forks_count");
+    expect(res.body).to.have.property("open_issues_count");
+  });
+
+  test("Star count is a non-negative number", function() {
+    expect(res.body.stargazers_count).to.be.a("number");
+    expect(res.body.stargazers_count).to.be.at.least(0);
+  });
+
+  test("Repo is not private (public API)", function() {
+    expect(res.body.private).to.equal(false);
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+
+script:post-response {
+  bru.setVar("repoDefaultBranch", res.body.default_branch);
+  bru.setVar("repoLanguage", res.body.language);
+}
+

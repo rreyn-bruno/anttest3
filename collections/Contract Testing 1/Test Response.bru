@@ -1,0 +1,58 @@
+meta {
+  name: Test Response
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://postman-echo.com/get?foo1=bar1&foo2=bar2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  foo1: bar1
+  foo2: bar2
+}
+
+script:post-response {
+  // Validate that the response code should be 200
+  test("Status code is 200", function () {
+      expect(res.getStatus()).to.equal(200);
+  });
+  
+  // Validate that the response is json object
+  test("Response is a json object", function () {
+      expect(res.getBody()).to.be.an('object');
+  });
+  
+  // Validate that the response has an arg object
+  test("Response to have 'arg' object", function () {
+      expect(res.getBody()).to.have.property('args');
+  });
+  
+  // Validate that the response has headers object
+  test("Response to have 'headers' object", function () {
+      expect(res.getBody()).to.have.property('headers');
+  });
+  
+  // Validate that the response has url property
+  test("Response to have 'url' property", function () {
+      expect(res.getBody()).to.have.property('url');
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The tests in this request validate that:
+  
+  - the response code is 200
+  - the response is a JSON object
+  - the response has an 'arg' object
+  - the response has 'headers' object
+  - the response has a 'URL' property
+}

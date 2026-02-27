@@ -1,0 +1,30 @@
+meta {
+  name: Get ElastiCache Cluster Health
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://elasticache.{{region}}.amazonaws.com
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: AmazonElastiCache.DescribeCacheClusters
+}
+
+body:text {
+  {"CacheClusterId":"my-cluster"}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request helps you monitor the health of your ElastiCache resources.
+  
+  Add your ElastiCache cluster's ID in the request body and send the request to get health details.
+}

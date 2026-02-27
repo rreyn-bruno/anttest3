@@ -1,0 +1,33 @@
+meta {
+  name: Unregister
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/unregister
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "token": "{{token}}"
+  }
+}
+
+script:post-response {
+  test("Returns 200 OK status", () => {
+      expect(res.getStatus()).to.equal(200)
+  })
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request un-registers a token by using the token collection variable in the POST body.
+  
+  We also added a test to ensure the response has a 200 OK status code.
+}

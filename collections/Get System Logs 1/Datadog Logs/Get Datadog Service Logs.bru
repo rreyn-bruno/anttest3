@@ -1,0 +1,38 @@
+meta {
+  name: Get Datadog Service Logs
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.datadoghq.com/api/v1/logs-queries/list?query=service:{{dataDogServiceName}}&from=now-1d&to=now&limit=100
+  body: none
+  auth: inherit
+}
+
+params:query {
+  query: service:{{dataDogServiceName}}
+  from: now-1d
+  to: now
+  limit: 100
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you get service logs from Datadog.
+  
+  To use this request for getting logs, you need to:
+  
+  1. Add your service's name to the `service-name` variable in the request URL.
+  2. Check the query parameters in the Params tab and make any changes if needed.
+      
+  
+  Once you update the request, send it and check the response to view your log data.
+}

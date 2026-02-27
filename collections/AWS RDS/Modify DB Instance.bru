@@ -1,0 +1,36 @@
+meta {
+  name: Modify DB Instance
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://rds.amazonaws.com/?Version=2014-10-31
+  body: text
+  auth: inherit
+}
+
+params:query {
+  Version: 2014-10-31
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: AmazonRDSv2014-10-31.ModifyDBInstance
+}
+
+body:text {
+  {
+      "DBInstanceIdentifier": "test-instance",
+      "DBInstanceClass": "db.t2.small",
+      "ApplyImmediately": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you modify a database instance.
+}

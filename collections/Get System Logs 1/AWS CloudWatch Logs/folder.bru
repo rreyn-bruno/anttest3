@@ -1,0 +1,21 @@
+meta {
+  name: AWS CloudWatch Logs
+  seq: 1
+}
+
+auth {
+  mode: awsv4
+}
+
+auth:awsv4 {
+  accessKeyId: {{awsAccessKey}}
+  secretAccessKey: {{awsSecretKey}}
+  sessionToken: 
+  service: cloudWatch
+  region: {{awsRegion}}
+  profileName: 
+}
+
+docs {
+  This folder contains requests from Amazon CloudWatch. The first request fetches data for log groups, and the second lets you filter the log data.
+}

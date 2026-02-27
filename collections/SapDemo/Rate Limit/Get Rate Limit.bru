@@ -1,0 +1,70 @@
+meta {
+  name: Get Rate Limit
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/rate_limit
+  body: none
+  auth: none
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response has resources object", function() {
+    expect(res.body).to.have.property("resources");
+  });
+
+  test("Resources has core rate limit info", function() {
+    expect(res.body.resources).to.have.property("core");
+    expect(res.body.resources.core).to.have.property("limit");
+    expect(res.body.resources.core).to.have.property("remaining");
+    expect(res.body.resources.core).to.have.property("reset");
+    expect(res.body.resources.core).to.have.property("used");
+  });
+
+  test("Resources has search rate limit info", function() {
+    expect(res.body.resources).to.have.property("search");
+    expect(res.body.resources.search).to.have.property("limit");
+    expect(res.body.resources.search).to.have.property("remaining");
+  });
+
+  test("Core limit is 60 for unauthenticated requests", function() {
+    expect(res.body.resources.core.limit).to.equal(60);
+  });
+
+  test("Search limit is 10 for unauthenticated requests", function() {
+    expect(res.body.resources.search.limit).to.equal(10);
+  });
+
+  test("Remaining is less than or equal to limit", function() {
+    expect(res.body.resources.core.remaining)
+      .to.be.at.most(res.body.resources.core.limit);
+  });
+
+  test("Used plus remaining equals limit", function() {
+    var core = res.body.resources.core;
+    expect(core.used + core.remaining).to.equal(core.limit);
+  });
+
+  test("Reset is a future Unix timestamp", function() {
+    var now = Math.floor(Date.now() / 1000);
+    expect(res.body.resources.core.reset).to.be.a("number");
+    expect(res.body.resources.core.reset).to.be.at.least(now - 60);
+  });
+
+  test("Response has top-level rate object", function() {
+    expect(res.body).to.have.property("rate");
+    expect(res.body.rate).to.have.property("limit");
+    expect(res.body.rate).to.have.property("remaining");
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+

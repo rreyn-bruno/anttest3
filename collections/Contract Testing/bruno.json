@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Contract Testing",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

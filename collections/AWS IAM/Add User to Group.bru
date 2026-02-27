@@ -1,0 +1,35 @@
+meta {
+  name: Add User to Group
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://iam.amazonaws.com/?Version=2010-05-08
+  body: text
+  auth: inherit
+}
+
+params:query {
+  Version: 2010-05-08
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: iam:AddUserToGroup
+}
+
+body:text {
+  {
+      "GroupName": "mygroup",
+      "UserName": "myuser"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you add a user to an IAM user group.
+}

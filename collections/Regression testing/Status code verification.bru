@@ -1,0 +1,28 @@
+meta {
+  name: Status code verification
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/get
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  test("Status code is 200", function () {
+      expect(res.getStatus()).to.equal(200);
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The test on this request asserts that the reponse has a "200 OK" status.
+  
+  You can check for any HTTP status code using the same mechanism, for example `pm.response.to.have.status(403)` if your API should return an "Unauthorized" response.
+}

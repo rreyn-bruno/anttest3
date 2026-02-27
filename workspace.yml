@@ -1,0 +1,12 @@
+opencollection: 1.0.0
+info:
+  name: "Test Workspace"
+  type: workspace
+
+collections:
+
+specs:
+
+docs: ''
+
+activeEnvironmentUid: 64565o000000000000000

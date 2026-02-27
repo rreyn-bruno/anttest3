@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Get System Logs",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

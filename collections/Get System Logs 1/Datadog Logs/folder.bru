@@ -1,0 +1,17 @@
+meta {
+  name: Datadog Logs
+  seq: 3
+}
+
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: X-Api-Key
+  value: {{dataDogAPIKey}}
+  placement: header
+}
+docs {
+  This folder contains a request that lets you get log data from Datadog.
+}

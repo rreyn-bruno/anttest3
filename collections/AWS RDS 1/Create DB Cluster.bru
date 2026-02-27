@@ -1,0 +1,44 @@
+meta {
+  name: Create DB Cluster
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://rds.amazonaws.com/
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: AmazonRDSv20140428.CreateDBCluster
+}
+
+body:text {
+  {
+      "AvailabilityZones": ["us-east-1a","us-east-1b","us-east-1c"],
+      "BackupRetentionPeriod": 7,
+      "DatabaseName": "mydatabase",
+      "DBClusterIdentifier": "mydbcluster",
+      "DBSubnetGroupName": "mydbsubnetgroup",
+      "Engine": "aurora",
+      "EngineMode": "provisioned",
+      "MasterUsername": "myusername",
+      "MasterUserPassword": "mypassword",
+      "Port": 3306,
+      "PreferredBackupWindow": "04:00-05:00",
+      "PreferredMaintenanceWindow": "mon:06:00-mon:07:00",
+      "ReplicationSourceIdentifier": "mysourcedb",
+      "StorageEncrypted": true,
+      "VpcSecurityGroupIds": ["sg-xxxxxx"]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you create a database cluster.
+}

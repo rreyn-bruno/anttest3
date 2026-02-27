@@ -1,0 +1,32 @@
+meta {
+  name: DescribeEnvironmentHealth
+  type: http
+  seq: 1
+}
+
+post {
+  url: elasticbeanstalk.{{region}}.amazonaws.com/
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: ElasticBeanstalk.DescribeEnvironmentHealth
+}
+
+body:text {
+  {"EnvironmentName":"{{environmentName}}","AttributeNames":["All"]}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you get the health of your AWS Elastic Beanstalk environment.
+  
+  Add your environment's name and a [supported attribute](https://docs.aws.amazon.com/elasticbeanstalk/latest/api/API_DescribeInstancesHealth.html) in the request body.
+  
+  Once you update the request, send it and check the response to view health information.
+}

@@ -1,0 +1,61 @@
+meta {
+  name: Search Repos
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/search/repositories
+  body: none
+  auth: none
+}
+
+params:query {
+  q: {{searchQuery}}
+  per_page: 5
+  sort: stars
+  order: desc
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response has total_count", function() {
+    expect(res.body).to.have.property("total_count");
+    expect(res.body.total_count).to.be.a("number");
+    expect(res.body.total_count).to.be.at.least(1);
+  });
+
+  test("Response has items array", function() {
+    expect(res.body).to.have.property("items");
+    expect(res.body.items).to.be.an("array");
+  });
+
+  test("Items contain at most 5 results", function() {
+    expect(res.body.items.length).to.be.at.most(5);
+  });
+
+  test("Each result has required properties", function() {
+    res.body.items.forEach(function(repo) {
+      expect(repo).to.have.property("id");
+      expect(repo).to.have.property("full_name");
+      expect(repo).to.have.property("html_url");
+      expect(repo).to.have.property("description");
+      expect(repo).to.have.property("stargazers_count");
+    });
+  });
+
+  test("Results are sorted by stars descending", function() {
+    for (var i = 1; i < res.body.items.length; i++) {
+      expect(res.body.items[i - 1].stargazers_count)
+        .to.be.at.least(res.body.items[i].stargazers_count);
+    }
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+

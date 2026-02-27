@@ -1,0 +1,29 @@
+meta {
+  name: Kinvey Email
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://baas.kinvey.com/rpc/kid_ByQFX3uVX/custom/SendEmail
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Basic a2lkX0J5UUZYM3VWWDoyNzc1MWZlNmFlY2U0YmJkODJlODMwNzYxM2VhNzNlMg==
+  X-Kinvey-API-Version: 3
+  Content-Type: application/json
+}
+
+body:json {
+  {
+  	"sendTo": "chogan@progress.com",
+  	"subject": "Your inventory part has been received",
+  	"textBody": "We have motherboard component in stock to complete service request for Customer: 23455"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

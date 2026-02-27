@@ -1,0 +1,60 @@
+meta {
+  name: List Repo Commits
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/repos/{{testOwner}}/{{testRepo}}/commits
+  body: none
+  auth: none
+}
+
+params:query {
+  per_page: 5
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response is an array", function() {
+    expect(res.body).to.be.an("array");
+  });
+
+  test("Response contains at most 5 commits", function() {
+    expect(res.body.length).to.be.at.most(5);
+  });
+
+  test("Response contains at least 1 commit", function() {
+    expect(res.body.length).to.be.at.least(1);
+  });
+
+  test("Each commit has required properties", function() {
+    res.body.forEach(function(commit) {
+      expect(commit).to.have.property("sha");
+      expect(commit).to.have.property("commit");
+      expect(commit).to.have.property("html_url");
+    });
+  });
+
+  test("Each commit has author and message", function() {
+    res.body.forEach(function(commit) {
+      expect(commit.commit).to.have.property("author");
+      expect(commit.commit).to.have.property("message");
+      expect(commit.commit.message).to.be.a("string");
+    });
+  });
+
+  test("Each commit SHA is a 40-char hex string", function() {
+    res.body.forEach(function(commit) {
+      expect(commit.sha).to.match(/^[0-9a-f]{40}$/);
+    });
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+

@@ -1,0 +1,35 @@
+meta {
+  name: Create Application Version
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://{{endpoint}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+  x-amz-date: {{amz-date}}
+  Authorization: {{auth-header}}
+}
+
+body:form-urlencoded {
+  Action: CreateApplicationVersion
+  ApplicationName: my-app
+  AutoCreateApplication: false
+  Description: My sample Elastic Beanstalk application version
+  VersionLabel: v1.0.0
+  SourceBundle.S3Bucket: my-bucket
+  SourceBundle.S3Key: my-app-v1.0.0.zip
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you create a new application version.
+}

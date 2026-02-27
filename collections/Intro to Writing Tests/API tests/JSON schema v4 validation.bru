@@ -1,0 +1,100 @@
+meta {
+  name: JSON schema v4 validation
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://postman-echo.com/get?foo1=bar1&foo2=bar2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  foo1: bar1
+  foo2: bar2
+}
+
+script:post-response {
+  var schema = {
+    "items": {
+      "type": "boolean"
+    }
+  };
+  
+  var data1 = [true, false];
+  var data2 = [true, 123];
+  
+  test('Schema is valid', function() {
+    expect(tv4.validate(data1, schema)).to.be.true;
+  // //   pm.expect(tv4.validate(data2, schema)).to.be.true; // this statement would not be true
+  });
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This test is written to validate that response payloads returned from the server are well-formed. It uses the [Tiny Validator for JSON Schema v4](http://geraintluff.github.io/tv4/).
+  
+  The Postman sandbox offers a built-in tv4 validator to simplify your assertions. Use [JSON-schema](http://json-schema.org/) [draft v4](http://json-schema.org/latest/json-schema-core.html) to validate simple values and complex objects using a rich [validation vocabulary](http://json-schema.org/latest/json-schema-validation.html) ([examples](http://json-schema.org/examples.html)).
+}
+
+example {
+  name: JSON schema v4
+  
+  request: {
+    url: https://postman-echo.com/get?foo1=bar1&foo2=bar2
+    method: GET
+    mode: none
+    params:query: {
+      foo1: bar1
+      foo2: bar2
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Encoding: gzip
+      Content-Type: application/json; charset=utf-8
+      Date: Thu, 15 Nov 2018 22:26:56 GMT
+      ETag: W/"1c7-KZYP4szBTzxKQXHzZuUzeRc6eu8"
+      Server: nginx
+      set-cookie: sails.sid=s%3Azdvp_jvbvOB5mzzWKmS_7y6miNWal_a6.J5pGiESESIJ0CZLwvG9rF5Vsk4deBwxJhwo9E9JS4o8; Path=/; HttpOnly
+      Vary: Accept-Encoding
+      Content-Length: 342
+      Connection: keep-alive
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "args": {
+                "foo1": "bar1",
+                "foo2": "bar2"
+            },
+            "headers": {
+                "x-forwarded-proto": "https",
+                "host": "postman-echo.com",
+                "accept": "*/*",
+                "accept-encoding": "gzip, deflate",
+                "cache-control": "no-cache",
+                "cookie": "sails.sid=s%3AwJjqwuZdKqKOiQ9FVnzMr8QoFaPFxpfD.ldt8sflpZLQkRbE1yyJtcIZIuirLfn4yFsVxtvFolWY",
+                "postman-token": "9dd498fe-4233-4512-a506-974f85cab10d",
+                "user-agent": "PostmanRuntime/7.3.0",
+                "x-forwarded-port": "443"
+            },
+            "url": "https://postman-echo.com/get?foo1=bar1&foo2=bar2"
+        }
+      '''
+    }
+  }
+}

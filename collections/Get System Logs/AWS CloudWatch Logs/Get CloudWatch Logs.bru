@@ -1,0 +1,36 @@
+meta {
+  name: Get CloudWatch Logs
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://logs.{{awsRegion}}.amazonaws.com
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-amz-json-1.1
+  X-Amz-Target: Logs_20140328.FilterLogEvents
+}
+
+body:text {
+  {"logGroupName":"my-log-group","filterPattern":"ERROR"}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you use filter patterns to filter your log data for a particular log group.
+  
+  To use this request for filtering your logs, you need to:
+  
+  1. Update the `region` variable in the request URL with a [supported region](https://docs.aws.amazon.com/general/latest/gr/cwl_region.html).
+  2. Add your log group's name and a filter pattern in the request body.
+      
+  
+  Once you update the request, send it and check the response to view your log data.
+}

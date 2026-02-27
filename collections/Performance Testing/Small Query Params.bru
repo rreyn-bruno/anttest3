@@ -1,0 +1,43 @@
+meta {
+  name: Small Query Params
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://postman-echo.com/get?foo1=bar1&foo2=bar2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  foo1: bar1
+  foo2: bar2
+}
+
+script:post-response {
+  test("Response time is less than 500ms", function () {
+      expect(res.getResponseTime()).to.be.below(500);
+  });
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  **Description**  
+  This request is designed to test an API endpoint with a small set of query parameters. By sending this request, you can assess how well your API handles simple requests and analyze its response times and performance under a minimal load.
+  
+  **Request details**  
+  URL: [https://postman-echo.com/get](https://postman-echo.com/get)  
+  HTTP Method: GET  
+  Query Parameters:
+  
+  - foo1: bar1
+  - foo2: bar2
+      
+  
+  **Usage**  
+  To use this request, simply replace the URL with your own API endpoint and modify the query parameters according to your requirements.
+}

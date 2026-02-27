@@ -1,0 +1,37 @@
+meta {
+  name: Update Environment
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://{{endpoint}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+  x-amz-date: {{amz-date}}
+  Authorization: {{auth-header}}
+}
+
+body:form-urlencoded {
+  Action: UpdateEnvironment
+  EnvironmentName: my-env
+  VersionLabel: my-version
+  OptionSettings.member.1.Namespace: aws:autoscaling:launchconfiguration
+  OptionSettings.member.1.OptionName: InstanceType
+  OptionSettings.member.1.Value: m3.medium
+  OptionSettings.member.2.Namespace: aws:elasticbeanstalk:application:environment
+  OptionSettings.member.2.OptionName: MY_VARIABLE
+  OptionSettings.member.2.Value: my-value
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This request lets you update an environment.
+}

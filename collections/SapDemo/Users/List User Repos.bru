@@ -1,0 +1,59 @@
+meta {
+  name: List User Repos
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/{{testUser}}/repos
+  body: none
+  auth: none
+}
+
+params:query {
+  per_page: 5
+  sort: updated
+  direction: desc
+}
+
+tests {
+  test("Status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response is an array", function() {
+    expect(res.body).to.be.an("array");
+  });
+
+  test("Response contains at most 5 repos (per_page)", function() {
+    expect(res.body.length).to.be.at.most(5);
+  });
+
+  test("Each repo has required properties", function() {
+    res.body.forEach(function(repo) {
+      expect(repo).to.have.property("id");
+      expect(repo).to.have.property("name");
+      expect(repo).to.have.property("full_name");
+      expect(repo).to.have.property("html_url");
+      expect(repo).to.have.property("description");
+      expect(repo).to.have.property("owner");
+    });
+  });
+
+  test("Each repo owner matches requested user", function() {
+    res.body.forEach(function(repo) {
+      expect(repo.owner.login).to.equal(bru.getEnvVar("testUser"));
+    });
+  });
+
+  test("Each repo has a valid URL", function() {
+    res.body.forEach(function(repo) {
+      expect(repo.html_url).to.include("github.com");
+    });
+  });
+
+  test("Response time is acceptable", function() {
+    expect(res.responseTime).to.be.below(5000);
+  });
+}
+
